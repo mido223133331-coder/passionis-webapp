@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Orange circular background -->
+  <circle cx="100" cy="100" r="100" fill="#ff751f"/>
+  
+  <!-- White letter P -->
+  <g font-family="Arial, sans-serif" font-size="120" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="central">
+    <text x="100" y="105">P</text>
+  </g>
+  
+  <!-- Optional: Add subtle gradient for depth -->
+  <defs>
+    <radialGradient id="shine" cx="35%" cy="35%">
+      <stop offset="0%" style="stop-color:white;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:white;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#shine)"/>
+</svg>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - Passionis Marketing</title>
+    <link rel="icon" href="index/images/2-removebg-preview.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666;
+            --border: #e0e0e0;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --brand: #ff751f;
+        }
+        [data-theme="dark"] {
+            --bg: #0f0f0f;
+            --text: #ffffff;
+            --muted: #aaa;
+            --border: #333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.35s ease, color 0.35s ease;
+            text-align: right;
+            direction: rtl;
+        }
+        a { color: inherit; text-decoration: none; }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg);
+            border-bottom: 2px solid var(--brand);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .logo-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--brand);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 117, 31, 0.3);
+            transition: all 0.35s ease;
+            cursor: pointer;
+        }
+        .logo-link:hover { transform: scale(1.1); }
+        .logo-img { height: 50px; width: 50px; object-fit: contain; filter: brightness(0) invert(1); }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.35s ease;
+            text-decoration: none;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand);
+            transition: width 0.35s ease;
+        }
+        nav a:hover::after { width: 100%; }
+        #theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text);
+            transition: all 0.35s ease;
+            padding: 6px 8px;
+            display: inline-flex;
+            align-items: center;
+            user-select: none;
+        }
+        #theme-toggle:hover { transform: rotate(20deg) scale(1.15); color: var(--brand); }
+        main { margin-top: 70px; }
+        section { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 48px; margin-bottom: 30px; text-align: center; color: var(--brand); }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        .about-text h2 { font-size: 28px; color: var(--brand); margin-bottom: 20px; }
+        .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .vm-card {
+            background: var(--bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border);
+            text-align: center;
+            transition: all 0.35s ease;
+        }
+        .vm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--brand);
+        }
+        .vm-card h3 { font-size: 24px; color: var(--brand); margin-bottom: 16px; }
+        .vm-card p { color: var(--muted); line-height: 1.8; }
+        footer {
+            background: linear-gradient(135deg, #0a0e13 0%, #050709 100%);
+            color: #fff;
+            padding: 60px 20px 40px;
+            margin-top: 100px;
+            border-top: 2px solid rgba(255, 117, 31, 0.2);
+            text-align: center;
+        }
+        footer p { color: #aaa; font-size: 14px; }
+        @media (max-width: 768px) {
+            .nav { padding: 8px 10px; gap: 4px; }
+            nav ul { gap: 12px; font-size: 13px; }
+            h1 { font-size: 28px; }
+            section { padding: 40px 20px; }
+            .about-content { grid-template-columns: 1fr; gap: 30px; }
+            .vision-mission { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="index.html" class="logo-link" title="الرئيسية">
+                <img src="index/images/2-removebg-preview.png" alt="Logo" class="logo-img">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="portfolio.html">أعمالنا</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" title="تبديل المظهر"><i class="fas fa-moon"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <h1>من نحن</h1>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>شركة Passionis Marketing</h2>
+                        <p>
+                            نحن شركة متخصصة في التسويق الرقمي والحلول التسويقية المتكاملة. فريقنا يتكون من محترفين وخبراء في مجالات التسويق الرقمي والتصميم والإنتاج.
+                        </p>
+                        <p>
+                            شغفنا هو مساعدة الشركات والمشاريع على تحقيق أهدافها من خلال استراتيجيات تسويقية فعالة وموجهة بالبيانات.
+                        </p>
+                        <p>
+                            منذ تأسيسنا، ساعدنا عشرات الشركات على النمو والوصول إلى أهدافهم المتعلقة بالتسويق الرقمي والحضور الإلكتروني.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-rocket" style="font-size: 120px; color: var(--brand); opacity: 0.8;"></i>
+                    </div>
+                </div>
+
+                <div class="vision-mission">
+                    <div class="vm-card">
+                        <h3>رؤيتنا</h3>
+                        <p>
+                            أن نكون الشركة الرائدة في مجال التسويق الرقمي في المنطقة، نقدم حلولاً مبتكرة وفعالة تساهم في نمو ونجاح عملائنا.
+                        </p>
+                    </div>
+                    
+                    <div class="vm-card">
+                        <h3>رسالتنا</h3>
+                        <p>
+                            مساعدة الشركات على بناء حضور رقمي قوي وفعال من خلال استراتيجيات تسويقية مبتكرة وخدمات احترافية عالية الجودة.
+                        </p>
+                    </div>
+                    
+                    <div class="vm-card">
+                        <h3>قيمنا</h3>
+                        <p>
+                            الاحترافية والابتكار والشفافية والالتزام بالنتائج. نسعى دائماً لتقديم أفضل خدماتنا وتحقيق رضا عملائنا.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Passionis Marketing. جميع الحقوق محفوظة ®</p>
+        <p style="margin-top: 8px;">تم تطويره بشغف من أجل نجاحك ✨</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const current = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', current);
+        updateThemeIcon(current);
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        function updateThemeIcon(theme) {
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+    </script>
+</body>
+</html>

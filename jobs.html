@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوظائف - Passionis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --brand: #ff751f;
+            --dark-bg: #0a0e13;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e13;
+            --text: #ffffff;
+            --muted: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px var(--shadow);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-direction: row;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+        }
+
+        .back-button:hover {
+            background-color: #ff6100;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Jobs Section */
+        .jobs-intro {
+            background: linear-gradient(135deg, rgba(255, 117, 31, 0.1), rgba(255, 146, 72, 0.1));
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            border-right: 4px solid var(--brand);
+        }
+
+        .jobs-intro p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Jobs Grid */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .job-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px var(--shadow);
+            border-color: var(--brand);
+        }
+
+        .job-icon {
+            font-size: 2.5rem;
+            color: var(--brand);
+            margin-bottom: 1rem;
+        }
+
+        .job-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .job-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background-color: var(--brand);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+        }
+
+        .apply-btn:hover {
+            background-color: #ff6100;
+            transform: translateX(-3px);
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .stats-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-box p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            background-color: white;
+            color: var(--brand);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-bg), #050709);
+            color: white;
+            padding: 3rem 1rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--brand);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--brand);
+            transform: translateX(-5px);
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 117, 31, 0.2);
+            color: var(--brand);
+            border-radius: 50%;
+            transition: all 0.3s ease-in-out;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--brand);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column-reverse;
+                gap: 1rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 2rem 0.5rem;
+            }
+
+            .stats-section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-links a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">P</div>
+                <span class="logo-text">Passionis</span>
+            </a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    <span class="nav-en" style="display: none;">Back</span>
+                    <span class="nav-ar">العودة</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">
+            <span class="nav-ar">الوظائف المتاحة</span>
+            <span class="nav-en" style="display: none;">Available Jobs</span>
+        </h1>
+        <p class="page-subtitle nav-ar">انضم إلى فريق Passionis المتميز والطموح</p>
+        <p class="page-subtitle nav-en" style="display: none;">Join our talented and ambitious Passionis team</p>
+
+        <!-- Intro Section -->
+        <div class="jobs-intro">
+            <p class="nav-ar">
+                <strong>نحن نبحث عن مواهب متميزة</strong> لتنضم إلى فريقنا الإبداعي والمتحمس. في Passionis، نقدر الابتكار والتعاون والتطور المستمر. إذا كنت شغوفاً بتحقيق الأحلام وتطوير ذاتك، فنحن الخيار الأمثل لك.
+            </p>
+            <p class="nav-en" style="display: none;">
+                <strong>We are looking for exceptional talents</strong> to join our creative and enthusiastic team. At Passionis, we value innovation, collaboration, and continuous development. If you are passionate about achieving dreams and self-development, we are the perfect choice for you.
+            </p>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid">
+            <!-- Job 1: Social Media Manager -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3 class="nav-ar">مدير وسائل التواصل الاجتماعي</h3>
+                <h3 class="nav-en" style="display: none;">Social Media Manager</h3>
+                <p class="nav-ar">
+                    قم بإدارة وتطوير استراتيجيات وسائل التواصل، وإنشاء محتوى جذاب، وزيادة التفاعل والمتابعين.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Manage and develop social media strategies, create engaging content, and increase engagement and followers.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 2: Web Developer -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="nav-ar">مطور المواقع الإلكترونية</h3>
+                <h3 class="nav-en" style="display: none;">Web Developer</h3>
+                <p class="nav-ar">
+                    تصميم وتطوير مواقع إلكترونية احترافية وسريعة مع ضمان أفضل تجربة للمستخدم.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Design and develop professional and fast websites ensuring the best user experience.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 3: Digital Marketing Specialist -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3 class="nav-ar">متخصص التسويق الرقمي</h3>
+                <h3 class="nav-en" style="display: none;">Digital Marketing Specialist</h3>
+                <p class="nav-ar">
+                    تطوير حملات إعلانية فعّالة وإدارة Google Ads والحملات الترويجية.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Develop effective advertising campaigns and manage Google Ads and promotional campaigns.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 4: Video Producer -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3 class="nav-ar">منتج الفيديوهات</h3>
+                <h3 class="nav-en" style="display: none;">Video Producer</h3>
+                <p class="nav-ar">
+                    إنتاج محتوى فيديو عالي الجودة وتحرير وإضافة المؤثرات البصرية.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Produce high-quality video content, editing, and adding visual effects.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 5: Graphic Designer -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="nav-ar">مصمم جرافيكس</h3>
+                <h3 class="nav-en" style="display: none;">Graphic Designer</h3>
+                <p class="nav-ar">
+                    تصميم رسومات جاذبة وإنشاء هويات بصرية قوية للعلامات التجارية.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Design attractive graphics and create strong visual identities for brands.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 6: Content Writer & SEO -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3 class="nav-ar">كاتب محتوى و SEO</h3>
+                <h3 class="nav-en" style="display: none;">Content Writer & SEO</h3>
+                <p class="nav-ar">
+                    كتابة محتوى جذاب وتحسين ترتيب المواقع في محركات البحث (SEO).
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Write engaging content and improve website rankings in search engines (SEO).
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 7: Customer Support -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="nav-ar">متخصص دعم العملاء</h3>
+                <h3 class="nav-en" style="display: none;">Customer Support Specialist</h3>
+                <p class="nav-ar">
+                    تقديم دعم متميز للعملاء والرد على استفساراتهم بكفاءة واحترافية.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Provide excellent customer support and respond to inquiries efficiently and professionally.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+
+            <!-- Job 8: Business Development -->
+            <div class="job-card">
+                <div class="job-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="nav-ar">متخصص تطوير الأعمال</h3>
+                <h3 class="nav-en" style="display: none;">Business Development Specialist</h3>
+                <p class="nav-ar">
+                    البحث عن فرص جديدة وتطوير العلاقات مع العملاء والشركات الشريكة.
+                </p>
+                <p class="nav-en" style="display: none;">
+                    Identify new opportunities and develop relationships with clients and partner companies.
+                </p>
+                <a href="careers.html" class="apply-btn nav-ar">تقديم الطلب</a>
+                <a href="careers.html" class="apply-btn nav-en" style="display: none;">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <h2>
+                <span class="nav-ar">💼 إحصائيات الشركة</span>
+                <span class="nav-en" style="display: none;">💼 Company Statistics</span>
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-label nav-ar">موظفو الشركة</div>
+                    <div class="stat-label nav-en" style="display: none;">Company Employees</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-label nav-ar">مشاريع منجزة</div>
+                    <div class="stat-label nav-en" style="display: none;">Completed Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-label nav-ar">سنوات الخبرة</div>
+                    <div class="stat-label nav-en" style="display: none;">Years of Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-label nav-ar">شهادات ومعايير</div>
+                    <div class="stat-label nav-en" style="display: none;">Certifications</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Box -->
+        <div class="contact-box">
+            <h3>
+                <span class="nav-ar">هل لديك أسئلة حول الوظائف؟</span>
+                <span class="nav-en" style="display: none;">Have questions about our jobs?</span>
+            </h3>
+            <p class="nav-ar">تواصل معنا الآن للحصول على معلومات إضافية</p>
+            <p class="nav-en" style="display: none;">Contact us now for more information</p>
+            <div class="contact-links">
+                <a href="mailto:1passionis.1@gmail.com" class="nav-ar">البريد الإلكتروني</a>
+                <a href="mailto:1passionis.1@gmail.com" class="nav-en" style="display: none;">Email</a>
+                <a href="tel:+201016022870" class="nav-ar">اتصل بنا</a>
+                <a href="tel:+201016022870" class="nav-en" style="display: none;">Call Us</a>
+                <a href="https://wa.me/201016022870" target="_blank" class="nav-ar">WhatsApp</a>
+                <a href="https://wa.me/201016022870" target="_blank" class="nav-en" style="display: none;">WhatsApp</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Column 1 -->
+            <div class="footer-column">
+                <a href="index.html" class="footer-logo" title="Passionis">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff751f, #ff9248); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 2rem;">P</div>
+                </a>
+                <p class="nav-ar"><strong>Passionis</strong></p>
+                <p class="nav-ar" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <i class="fas fa-quote-left"></i> Our Passion is Your Success ✨
+                </p>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">الخدمات</h3>
+                <h3 class="nav-en" style="display: none;">Services</h3>
+                <ul>
+                    <li><a href="index.html#services" class="nav-ar">إدارة وسائل التواصل</a><a href="index.html#services" class="nav-en" style="display: none;">Social Media Management</a></li>
+                    <li><a href="index.html#services" class="nav-ar">تصميم المواقع</a><a href="index.html#services" class="nav-en" style="display: none;">Website Design</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إعلانات جوجل</a><a href="index.html#services" class="nav-en" style="display: none;">Google Ads</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إنتاج الفيديوهات</a><a href="index.html#services" class="nav-en" style="display: none;">Video Production</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الرسوم المتحركة</a><a href="index.html#services" class="nav-en" style="display: none;">Animated Graphics</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">روابط هامة</h3>
+                <h3 class="nav-en" style="display: none;">Important Links</h3>
+                <ul>
+                    <li><a href="index.html" class="nav-ar">عن الشركة</a><a href="index.html" class="nav-en" style="display: none;">About Us</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الخدمات</a><a href="index.html#services" class="nav-en" style="display: none;">Services</a></li>
+                    <li><a href="jobs.html" class="nav-ar">الوظائف</a><a href="jobs.html" class="nav-en" style="display: none;">Jobs</a></li>
+                    <li><a href="careers.html" class="nav-ar">التقديم للوظيفة</a><a href="careers.html" class="nav-en" style="display: none;">Apply Job</a></li>
+                    <li><a href="blog.html" class="nav-ar">المدونة</a><a href="blog.html" class="nav-en" style="display: none;">Blog</a></li>
+                    <li><a href="privacy-policy.html" class="nav-ar">الخصوصية والسياسة</a><a href="privacy-policy.html" class="nav-en" style="display: none;">Privacy Policy</a></li>
+                    <li><a href="#" class="nav-ar">تواصل معنا</a><a href="#" class="nav-en" style="display: none;">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">تواصل معنا</h3>
+                <h3 class="nav-en" style="display: none;">Contact Us</h3>
+                <p>
+                    <strong class="nav-ar">البريد الإلكتروني:</strong>
+                    <strong class="nav-en" style="display: none;">Email:</strong>
+                </p>
+                <p><a href="mailto:1passionis.1@gmail.com">1passionis.1@gmail.com</a></p>
+                <p style="margin-top: 1rem;">
+                    <strong class="nav-ar">الهاتف:</strong>
+                    <strong class="nav-en" style="display: none;">Phone:</strong>
+                </p>
+                <p><a href="tel:+201016022870">+201016022870</a></p>
+                <div class="social-icons" style="margin-top: 1.5rem;">
+                    <a href="https://www.tiktok.com/@passionis" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/passionis/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/passionis/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="nav-ar">جميع الحقوق محفوظة © Passionis 2024</p>
+            <p class="nav-en" style="display: none;">All Rights Reserved © Passionis 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

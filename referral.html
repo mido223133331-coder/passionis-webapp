@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=no">
+    <title>برنامج الإحالة - Passionis Marketing</title>
+    <link rel="icon" href="index/images/Copy_of_Logo-removebg-preview.png" type="image/png">
+    <link rel="apple-touch-icon" href="index/images/Copy_of_Logo-removebg-preview.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff751f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e27;
+            --text: #ffffff;
+            --muted: #a0a0a0;
+            --border: #1a1f3a;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --brand: #ff751f;
+        }
+        [data-theme="dark"] {
+            --bg: #0a0e27;
+            --text: #ffffff;
+            --muted: #a0a0a0;
+            --border: #1a1f3a;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --brand: #ff751f;
+        }
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --brand: #ff751f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.35s ease }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px }
+        header { background: var(--bg); padding: 20px 0; border-bottom: 2px solid var(--border); position: fixed; width: 100%; top: 0; left: 0; z-index: 100; backdrop-filter: blur(10px) }
+        header .container { display: flex; justify-content: space-between; align-items: center }
+        .logo-link { display: flex; align-items: center; gap: 10px; text-decoration: none }
+        .logo-link img { height: 40px }
+        .logo-link span { font-weight: 700; font-size: 18px; color: var(--brand) }
+        .header-actions { display: flex; gap: 15px; align-items: center }
+        .lang-switch, #theme-toggle { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: all 0.35s ease; font-size: 14px }
+        .lang-switch:hover, #theme-toggle:hover { background: var(--brand); border-color: var(--brand); color: white }
+        main { margin-top: 80px; padding: 60px 20px }
+        section { margin-bottom: 80px }
+        h1 { font-size: 42px; margin-bottom: 16px; font-weight: 700; text-align: center }
+        h2 { font-size: 32px; margin-bottom: 16px; font-weight: 700 }
+        .section-lead { font-size: 16px; text-align: center; color: var(--muted); margin-bottom: 40px }
+        
+        /* Referral Grid */
+        .referral-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 60px }
+        .referral-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; transition: all 0.35s ease }
+        .referral-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px var(--shadow); border-color: var(--brand) }
+        .referral-card-icon { font-size: 48px; color: var(--brand); margin-bottom: 16px; display: flex; justify-content: center }
+        .referral-card h3 { font-size: 20px; margin-bottom: 12px; font-weight: 600 }
+        .referral-card p { color: var(--muted); font-size: 14px; line-height: 1.8 }
+        
+        /* Referral Code Section */
+        .referral-code-section { background: linear-gradient(135deg, rgba(255, 117, 31, 0.1), rgba(255, 154, 77, 0.1)); border: 2px solid var(--brand); border-radius: 16px; padding: 40px; text-align: center; margin-bottom: 40px }
+        .referral-code-section h2 { color: var(--brand) }
+        .code-container { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0; flex-wrap: wrap }
+        .referral-code { background: var(--bg); border: 2px solid var(--brand); padding: 16px 24px; border-radius: 12px; font-size: 18px; font-weight: 700; color: var(--brand); font-family: 'Courier New', monospace; min-width: 200px; text-align: center; user-select: all }
+        .copy-btn { background: var(--brand); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.35s ease; font-size: 14px }
+        .copy-btn:hover { opacity: 0.9; transform: translateY(-2px) }
+        .copy-btn:active { transform: scale(0.98) }
+        
+        /* Dashboard */
+        .dashboard { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 40px }
+        .dashboard h3 { font-size: 20px; margin-bottom: 20px; color: var(--brand) }
+        .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px }
+        .stat-box { background: rgba(255, 117, 31, 0.1); border: 1px solid var(--border); padding: 20px; border-radius: 8px; text-align: center }
+        .stat-value { font-size: 32px; font-weight: 700; color: var(--brand); margin-bottom: 8px }
+        .stat-label { font-size: 14px; color: var(--muted) }
+        
+        /* Share Links */
+        .share-section { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 32px; text-align: center }
+        .share-section h3 { font-size: 20px; margin-bottom: 20px }
+        .share-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap }
+        .share-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); text-decoration: none; cursor: pointer; transition: all 0.35s ease; font-weight: 600 }
+        .share-btn:hover { background: var(--brand); color: white; border-color: var(--brand) }
+        .share-btn i { font-size: 18px }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 12px 0 }
+            header .container { gap: 10px }
+            .logo-link img { height: 32px }
+            .logo-link span { font-size: 14px }
+            main { margin-top: 70px; padding: 20px 10px }
+            h1 { font-size: 28px }
+            h2 { font-size: 22px }
+            .section-lead { font-size: 13px; margin-bottom: 20px }
+            .referral-grid { grid-template-columns: 1fr; gap: 20px }
+            .referral-code-section { padding: 20px }
+            .referral-code { font-size: 16px; padding: 12px 16px }
+            .copy-btn { padding: 10px 16px; font-size: 12px }
+            .dashboard { padding: 20px }
+            .dashboard-stats { grid-template-columns: repeat(2, 1fr); gap: 12px }
+            .stat-value { font-size: 24px }
+            .share-buttons { gap: 8px }
+            .share-btn { padding: 10px 12px; font-size: 12px }
+            .share-btn i { font-size: 16px }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <img src="index/images/Copy_of_Logo-removebg-preview.png" alt="Passionis Logo">
+                <span class="nav-en">Passionis</span>
+                <span class="nav-ar" style="display: none">باشيونيس</span>
+            </a>
+            <div class="header-actions">
+                <button id="lang-toggle" class="lang-switch" title="تبديل اللغة">العربية</button>
+                <button id="theme-toggle" title="تبديل المظهر"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section>
+            <h1 class="nav-en">Referral Program</h1>
+            <h1 class="nav-ar" style="display: none">برنامج الإحالة</h1>
+            <p class="section-lead nav-en">Earn money by referring friends and clients to Passionis</p>
+            <p class="section-lead nav-ar" style="display: none">اكسب فلوس بإحالة أصدقائك وعملائك إلى Passionis</p>
+        </section>
+
+        <!-- Benefits -->
+        <section>
+            <div class="referral-grid">
+                <div class="referral-card">
+                    <div class="referral-card-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3 class="nav-en">20% Commission</h3>
+                    <h3 class="nav-ar" style="display: none">عمولة 20%</h3>
+                    <p class="nav-en">Earn 20% from every client referral that converts to a paid project</p>
+                    <p class="nav-ar" style="display: none">اكسب 20% من كل عميل تحيله يتحول لمشروع مدفوع</p>
+                </div>
+                
+                <div class="referral-card">
+                    <div class="referral-card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="nav-en">Lifetime Earnings</h3>
+                    <h3 class="nav-ar" style="display: none">أرباح مدى الحياة</h3>
+                    <p class="nav-en">Earn on every project your referrals bring us, continuously</p>
+                    <p class="nav-ar" style="display: none">اكسب من كل مشروع يأتي من إحالاتك بشكل مستمر</p>
+                </div>
+                
+                <div class="referral-card">
+                    <div class="referral-card-icon">
+                        <i class="fas fa-fast-forward"></i>
+                    </div>
+                    <h3 class="nav-en">Instant Tracking</h3>
+                    <h3 class="nav-ar" style="display: none">تتبع فوري</h3>
+                    <p class="nav-en">Track your referrals and earnings in real-time on your dashboard</p>
+                    <p class="nav-ar" style="display: none">تابع إحالاتك وأرباحك بوقت فعلي من لوحتك الخاصة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Referral Code -->
+        <section>
+            <div class="referral-code-section">
+                <h2 class="nav-en">Your Referral Code</h2>
+                <h2 class="nav-ar" style="display: none">كود الإحالة الخاص بك</h2>
+                <p class="nav-en" style="color: var(--muted); margin-bottom: 12px">Share this code with anyone to earn 20% commission</p>
+                <p class="nav-ar" style="color: var(--muted); margin-bottom: 12px; display: none">شارك هذا الكود مع أي شخص لتحصل على 20% عمولة</p>
+                
+                <div class="code-container">
+                    <div class="referral-code" id="referralCode">REF123456</div>
+                    <button class="copy-btn" onclick="copyReferralCode()">
+                        <i class="fas fa-copy"></i>
+                        <span class="nav-en">Copy</span>
+                        <span class="nav-ar" style="display: none">نسخ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section>
+            <div class="dashboard">
+                <h3 class="nav-en">💰 Your Dashboard</h3>
+                <h3 class="nav-ar" style="display: none">💰 لوحتك الخاصة</h3>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalReferrals">0</div>
+                        <div class="stat-label nav-en">Total Referrals</div>
+                        <div class="stat-label nav-ar" style="display: none">إجمالي الإحالات</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-value" id="convertedReferrals">0</div>
+                        <div class="stat-label nav-en">Converted</div>
+                        <div class="stat-label nav-ar" style="display: none">تحولت لعملاء</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalEarnings">$0</div>
+                        <div class="stat-label nav-en">Total Earnings</div>
+                        <div class="stat-label nav-ar" style="display: none">إجمالي الأرباح</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-value" id="pendingEarnings">$0</div>
+                        <div class="stat-label nav-en">Pending</div>
+                        <div class="stat-label nav-ar" style="display: none">قيد الانتظار</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Section -->
+        <section>
+            <div class="share-section">
+                <h3 class="nav-en">📤 Share Your Referral Link</h3>
+                <h3 class="nav-ar" style="display: none">📤 شارك رابط إحالتك</h3>
+                <p class="nav-en" style="color: var(--muted); margin-bottom: 20px">Share this link on social media to earn commission</p>
+                <p class="nav-ar" style="color: var(--muted); margin-bottom: 20px; display: none">شارك هذا الرابط على وسائل التواصل لاكسب عمولة</p>
+                
+                <div class="share-buttons">
+                    <a href="javascript:shareReferral('whatsapp')" class="share-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="javascript:shareReferral('facebook')" class="share-btn">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="javascript:shareReferral('twitter')" class="share-btn">
+                        <i class="fab fa-twitter"></i>
+                        <span>Twitter</span>
+                    </a>
+                    <a href="javascript:shareReferral('linkedin')" class="share-btn">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="javascript:shareReferral('email')" class="share-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="nav-en">Email</span>
+                        <span class="nav-ar" style="display: none">بريد</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Generate unique referral code based on user (can be customized)
+        function generateReferralCode() {
+            let code = localStorage.getItem('referralCode');
+            if (!code) {
+                const timestamp = Date.now().toString(36).toUpperCase();
+                const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+                code = `REF${timestamp}${random}`.substring(0, 12);
+                localStorage.setItem('referralCode', code);
+            }
+            return code;
+        }
+
+        // Initialize referral code
+        window.addEventListener('load', () => {
+            const code = generateReferralCode();
+            document.getElementById('referralCode').textContent = code;
+            loadDashboardData();
+            applyLanguagePreference();
+        });
+
+        // Copy referral code
+        function copyReferralCode() {
+            const code = document.getElementById('referralCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('✅ Referral code copied!');
+            });
+        }
+
+        // Share referral
+        function shareReferral(platform) {
+            const code = document.getElementById('referralCode').textContent;
+            const referralUrl = `${window.location.origin}${window.location.pathname}?ref=${code}`;
+            const lang = localStorage.getItem('currentLang') || 'en';
+            
+            const messages = {
+                en: `Join Passionis Marketing! Use my referral code: ${code} - Get amazing digital marketing services!`,
+                ar: `انضم إلى Passionis Marketing! استخدم كودي: ${code} - احصل على خدمات تسويق رقمي رائعة!`
+            };
+            
+            const message = messages[lang] || messages.en;
+            
+            switch(platform) {
+                case 'whatsapp':
+                    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`);
+                    break;
+                case 'facebook':
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(referralUrl)}`);
+                    break;
+                case 'twitter':
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`);
+                    break;
+                case 'linkedin':
+                    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(referralUrl)}`);
+                    break;
+                case 'email':
+                    window.open(`mailto:?subject=Passionis Referral&body=${encodeURIComponent(message)}`);
+                    break;
+            }
+        }
+
+        // Load dashboard data from localStorage
+        function loadDashboardData() {
+            const referrals = JSON.parse(localStorage.getItem('referrals') || '[]');
+            const totalReferrals = referrals.length;
+            const convertedReferrals = referrals.filter(r => r.converted).length;
+            const totalEarnings = convertedReferrals * 50; // Assuming $250 average project / 5
+            
+            document.getElementById('totalReferrals').textContent = totalReferrals;
+            document.getElementById('convertedReferrals').textContent = convertedReferrals;
+            document.getElementById('totalEarnings').textContent = `$${totalEarnings}`;
+            document.getElementById('pendingEarnings').textContent = `$${(totalReferrals - convertedReferrals) * 10}`;
+        }
+
+        // Language toggle
+        function applyLanguagePreference() {
+            const currentLang = localStorage.getItem('currentLang') || 'en';
+            const langToggle = document.getElementById('lang-toggle');
+            
+            if (currentLang === 'ar') {
+                document.querySelectorAll('.nav-ar').forEach(el => el.style.display = 'inline');
+                document.querySelectorAll('.nav-en').forEach(el => el.style.display = 'none');
+                langToggle.textContent = 'English';
+            } else {
+                document.querySelectorAll('.nav-en').forEach(el => el.style.display = 'inline');
+                document.querySelectorAll('.nav-ar').forEach(el => el.style.display = 'none');
+                langToggle.textContent = 'العربية';
+            }
+        }
+
+        // Theme toggle
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Language toggle
+        document.getElementById('lang-toggle')?.addEventListener('click', () => {
+            const currentLang = localStorage.getItem('currentLang') || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            localStorage.setItem('currentLang', newLang);
+            applyLanguagePreference();
+        });
+
+        // Apply saved theme
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Robots.txt for Passionis Marketing
+# Allow all search engines to crawl and index the site
+
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: *.pdf$
+Disallow: *.pptx$
+
+# Specify sitemap location
+Sitemap: https://Passionismarketing.com/sitemap.xml
+
+# Crawl delay (optional - allow faster crawling)
+Crawl-delay: 1

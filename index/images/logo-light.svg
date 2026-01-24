@@ -1,0 +1,8 @@
+<svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- P Letter - White -->
+  <path d="M 80 40 L 80 560 M 80 40 Q 180 40 180 140 Q 180 200 80 200" fill="none" stroke="white" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Marketing text - White -->
+  <text x="200" y="130" font-family="Arial, sans-serif" font-size="48" font-weight="400" fill="white" opacity="0.9">Marketing</text>
+  <!-- assionis text - White -->
+  <text x="180" y="200" font-family="Arial, sans-serif" font-size="80" font-weight="900" fill="white">assionis</text>
+</svg>

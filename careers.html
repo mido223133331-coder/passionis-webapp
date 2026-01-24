@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Jobs - Passionis Marketing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --brand: #ff751f;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e13;
+            --text: #ffffff;
+            --muted: #aaaaaa;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #ff751f 0%, #ff9d4d 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 117, 31, 0.4);
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #ff751f;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        main {
+            padding: 60px 20px;
+        }
+
+        .form-container {
+            background: var(--bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ff751f;
+            box-shadow: 0 0 0 3px rgba(255, 117, 31, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: #ff751f;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: #e55a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 117, 31, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: linear-gradient(to bottom, #0a0e13 0%, #050709 100%);
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 117, 31, 0.2);
+            border-radius: 8px;
+            color: #ff751f;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ff751f;
+            color: #050709;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #ff751f;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            gap: 8px;
+        }
+
+        .back-link i {
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-container {
+                padding: 24px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+        }
+
+        .required {
+            color: #ff751f;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .nav-en {
+            display: inline;
+        }
+
+        .nav-ar {
+            display: none;
+        }
+
+        [lang="ar"] .nav-en {
+            display: none;
+        }
+
+        [lang="ar"] .nav-ar {
+            display: inline;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="index/images/2-removebg-preview.png" alt="Passionis Logo">
+            </a>
+            <div>
+                <h1>Passionis Marketing</h1>
+                <p class="subtitle">Our Passion is Your Success ✨</p>
+            </div>
+            <button id="theme-toggle" style="position: absolute; top: 20px; right: 20px; background: none; border: none; cursor: pointer; font-size: 20px; color: var(--text);">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="index.html" class="back-link nav-en">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <a href="index.html" class="back-link nav-ar" style="display: none;">
+                <i class="fas fa-arrow-left"></i> العودة للرئيسية
+            </a>
+
+            <div class="form-container">
+                <h2 class="form-title nav-en">Apply for Job Position</h2>
+                <h2 class="form-title nav-ar" style="display: none;">التقديم على وظيفة</h2>
+
+                <form id="application-form">
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label class="nav-en">Full Name <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">الاسم الكامل <span class="required">*</span></label>
+                        <input type="text" name="full_name" required>
+                    </div>
+
+                    <!-- Contact Information Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="nav-en">Email <span class="required">*</span></label>
+                            <label class="nav-ar" style="display: none;">البريد الإلكتروني <span class="required">*</span></label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="nav-en">Phone <span class="required">*</span></label>
+                            <label class="nav-ar" style="display: none;">رقم الهاتف <span class="required">*</span></label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                    </div>
+
+                    <!-- Position Information Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="nav-en">Applying for Position <span class="required">*</span></label>
+                            <label class="nav-ar" style="display: none;">الوظيفة المتقدم لها <span class="required">*</span></label>
+                            <input type="text" name="position" placeholder="e.g., Social Media Manager" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="nav-en">Years of Experience <span class="required">*</span></label>
+                            <label class="nav-ar" style="display: none;">سنوات الخبرة <span class="required">*</span></label>
+                            <select name="experience" required>
+                                <option value="">Select experience level</option>
+                                <option value="0-1">0-1 years</option>
+                                <option value="1-3">1-3 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="5+">5+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <label class="nav-en">Education Level <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">المستوى التعليمي <span class="required">*</span></label>
+                        <select name="education" required>
+                            <option value="">Select education level</option>
+                            <option value="secondary">High School / Secondary</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label class="nav-en">Current Location <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">الموقع الحالي <span class="required">*</span></label>
+                        <input type="text" name="location" placeholder="City, Country" required>
+                    </div>
+
+                    <!-- CV / Portfolio Link -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="nav-en">Portfolio or CV Link</label>
+                            <label class="nav-ar" style="display: none;">رابط المشاريع أو السيرة الذاتية</label>
+                            <input type="url" name="portfolio_link" placeholder="https://...">
+                            <p class="form-hint nav-en">Share your portfolio, CV, or LinkedIn profile</p>
+                            <p class="form-hint nav-ar" style="display: none;">شارك محفظتك أو سيرتك الذاتية</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="nav-en">LinkedIn Profile</label>
+                            <label class="nav-ar" style="display: none;">ملف LinkedIn</label>
+                            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <label class="nav-en">Key Skills <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">المهارات الأساسية <span class="required">*</span></label>
+                        <textarea name="skills" placeholder="List your key skills (comma-separated)" required></textarea>
+                    </div>
+
+                    <!-- Cover Letter / Message -->
+                    <div class="form-group">
+                        <label class="nav-en">Why should we hire you? <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">لماذا يجب أن نوظفك؟ <span class="required">*</span></label>
+                        <textarea name="message" placeholder="Tell us about yourself and why you're interested in this position..." required></textarea>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="form-group">
+                        <label class="nav-en">Expected Start Date <span class="required">*</span></label>
+                        <label class="nav-ar" style="display: none;">تاريخ البدء المتوقع <span class="required">*</span></label>
+                        <input type="date" name="start_date" required>
+                    </div>
+
+                    <!-- Salary Expectation -->
+                    <div class="form-group">
+                        <label class="nav-en">Salary Expectation (Optional)</label>
+                        <label class="nav-ar" style="display: none;">توقعات الراتب بالجنيه المصري (اختياري)</label>
+                        <input type="text" name="salary" placeholder="e.g., 3000 - 5000 EGP/month">
+                    </div>
+
+                    <!-- References -->
+                    <div class="form-group">
+                        <label class="nav-en">References (Optional)</label>
+                        <label class="nav-ar" style="display: none;">المراجع (اختياري)</label>
+                        <textarea name="references" placeholder="Provide contact information for professional references"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn nav-en">Submit Application</button>
+                    <button type="submit" class="submit-btn nav-ar" style="display: none;">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text nav-en">© 2026 Passionis Marketing. We're always looking for talented people to join our team.</p>
+            <p class="footer-text nav-ar" style="display: none;">© 2026 Passionis Marketing. نحن نبحث دائماً عن مواهب للانضمام لفريقنا.</p>
+            
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@passionis.marketing" target="_blank" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/passionis.marketing" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61572504635832" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <p style="color: #666; font-size: 12px;">
+                <span class="nav-en">For inquiries: 1passionis.1@gmail.com | +201016022870</span>
+                <span class="nav-ar" style="display: none;">للاستفسارات: 1passionis.1@gmail.com | +201016022870</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const current = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', current);
+        updateThemeIcon(current);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+
+        // Form Submission
+        document.getElementById('application-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const isArabic = document.querySelector('.nav-ar').style.display !== 'none';
+            
+            // Disable button and show loading state
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = isArabic ? '⏳ جاري الإرسال...' : '⏳ Sending...';
+
+            try {
+                const formData = new FormData(form);
+                formData.append('form_type', 'job_application');
+
+                const response = await fetch('/api/submit-form', {
+                    method: 'POST',
+                    body: new URLSearchParams(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const successMsg = isArabic 
+                        ? '✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.'
+                        : '✅ Your application was sent successfully! We will contact you soon.';
+                    alert(successMsg);
+                    form.reset();
+                } else {
+                    const errorMsg = result.message || (isArabic 
+                        ? 'حدث خطأ أثناء الإرسال'
+                        : 'Error sending form');
+                    alert(errorMsg);
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                const errorMsg = isArabic 
+                    ? 'خطأ في الاتصال. يرجى المحاولة لاحقاً.'
+                    : 'Connection error. Please try again later.';
+                alert(errorMsg);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        // Language Toggle (if needed)
+        let currentLang = localStorage.getItem('lang') || 'en';
+        
+        function applyLanguage(lang) {
+            document.querySelectorAll('.nav-en, .nav-ar').forEach(el => {
+                const isTargetLang = (lang === 'en' && el.classList.contains('nav-en')) || 
+                                   (lang === 'ar' && el.classList.contains('nav-ar'));
+                
+                if (isTargetLang) {
+                    el.style.display = '';  // Reset to default display
+                } else {
+                    el.style.display = 'none !important';
+                }
+            });
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+        }
+
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>

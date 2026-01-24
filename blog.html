@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المدونة - Passionis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --brand: #ff751f;
+            --dark-bg: #0a0e13;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e13;
+            --text: #ffffff;
+            --muted: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px var(--shadow);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-direction: row;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+        }
+
+        .back-button:hover {
+            background-color: #ff6100;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Blog Intro */
+        .blog-intro {
+            background: linear-gradient(135deg, rgba(255, 117, 31, 0.1), rgba(255, 146, 72, 0.1));
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            border-right: 4px solid var(--brand);
+        }
+
+        .blog-intro p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .blog-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 2px 5px var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px var(--shadow);
+            border-color: var(--brand);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background-color: rgba(255, 117, 31, 0.15);
+            color: var(--brand);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .blog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .blog-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .read-more:hover {
+            transform: translateX(-3px);
+        }
+
+        .read-more::before {
+            content: "← ";
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-box p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            background-color: white;
+            color: var(--brand);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-bg), #050709);
+            color: white;
+            padding: 3rem 1rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--brand);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--brand);
+            transform: translateX(-5px);
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 117, 31, 0.2);
+            color: var(--brand);
+            border-radius: 50%;
+            transition: all 0.3s ease-in-out;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--brand);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 3rem 0;
+        }
+
+        .pagination a, .pagination span {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .pagination a:hover {
+            background-color: var(--brand);
+            color: white;
+            border-color: var(--brand);
+        }
+
+        .pagination span {
+            background-color: var(--brand);
+            color: white;
+            border-color: var(--brand);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column-reverse;
+                gap: 1rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 2rem 0.5rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-links a {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .blog-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .contact-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">P</div>
+                <span class="logo-text">Passionis</span>
+            </a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    <span class="nav-en" style="display: none;">Back</span>
+                    <span class="nav-ar">العودة</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">
+            <span class="nav-ar">📚 مدونة Passionis</span>
+            <span class="nav-en" style="display: none;">📚 Passionis Blog</span>
+        </h1>
+        <p class="page-subtitle nav-ar">نصائح واستراتيجيات التسويق الرقمي والأفكار الإبداعية</p>
+        <p class="page-subtitle nav-en" style="display: none;">Digital Marketing Tips, Strategies & Creative Ideas</p>
+
+        <!-- Blog Intro -->
+        <div class="blog-intro">
+            <p class="nav-ar">
+                <strong>مرحباً بك في مدونة Passionis!</strong> نشارك معك أحدث المعلومات والنصائح العملية والاستراتيجيات الفعّالة في التسويق الرقمي. من إدارة وسائل التواصل إلى تصميم المواقع والإعلانات الرقمية - نقدم لك كل ما تحتاجه لتطوير عملك وزيادة نجاحك.
+            </p>
+            <p class="nav-en" style="display: none;">
+                <strong>Welcome to Passionis Blog!</strong> We share with you the latest information, practical tips, and effective strategies in digital marketing. From social media management to web design and digital advertising - we provide you with everything you need to develop your business and increase your success.
+            </p>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid">
+            <!-- Post 1 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/476275451_122101465754750154_410150196442947551_n.jpg" alt="تسويق منتج جديد">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">التسويق</div>
+                    <div class="blog-category nav-en" style="display: none;">Marketing</div>
+                    <h3 class="nav-ar">كيفية تسويق منتج جديد بسرعة وفعالية</h3>
+                    <h3 class="nav-en" style="display: none;">How to Market a New Product Quickly & Effectively</h3>
+                    <p class="nav-ar">اكتشف الاستراتيجيات الأفضل لإطلاق منتجك الجديد والوصول إلى العملاء المستهدفين في أسرع وقت ممكن.</p>
+                    <p class="nav-en" style="display: none;">Discover the best strategies to launch your new product and reach your target customers in the shortest time possible.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 2 -->
+            <a href="service-social-media.html" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/480706112_122111557628750154_5589165145004124304_n.jpg" alt="إعلانات فيسبوك">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">السوشيال ميديا</div>
+                    <div class="blog-category nav-en" style="display: none;">Social Media</div>
+                    <h3 class="nav-ar">إدارة الإعلانات الممولة على فيسبوك بأقل تكلفة</h3>
+                    <h3 class="nav-en" style="display: none;">Manage Facebook Ads at the Lowest Cost</h3>
+                    <p class="nav-ar">تعلم كيفية تحسين حملاتك الإعلانية على فيسبوك والحصول على أفضل عائد على الاستثمار.</p>
+                    <p class="nav-en" style="display: none;">Learn how to optimize your Facebook advertising campaigns and get the best ROI.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 3 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/Web Design & Development Agency Promotion Poster (Facebook Post) (1).png" alt="تصميم مواقع">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">تصميم المواقع</div>
+                    <div class="blog-category nav-en" style="display: none;">Web Design</div>
+                    <h3 class="nav-ar">أفضل شركة تصميم مواقع بأسعار مناسبة</h3>
+                    <h3 class="nav-en" style="display: none;">Best Web Design Company at Reasonable Prices</h3>
+                    <p class="nav-ar">اكتشف خدماتنا في تصميم المواقع الاحترافية والحديثة التي تناسب احتياجات عملك.</p>
+                    <p class="nav-en" style="display: none;">Discover our professional and modern web design services that suit your business needs.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 4 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/480707596_122108682944750154_8869628548555211834_n.jpg" alt="تحديثات Meta">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">الفيديو والمحتوى</div>
+                    <div class="blog-category nav-en" style="display: none;">Video & Content</div>
+                    <h3 class="nav-ar">تحديثات Meta الجديدة وتأثيرها على المحتوى</h3>
+                    <h3 class="nav-en" style="display: none;">New Meta Updates & Their Impact on Content</h3>
+                    <p class="nav-ar">تعرف على آخر تحديثات منصات Meta وكيف تؤثر على استراتيجية محتواك.</p>
+                    <p class="nav-en" style="display: none;">Learn about the latest Meta platform updates and how they affect your content strategy.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 5 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/490023708_122133018680750154_8613855468953544384_n.jpg" alt="أسعار الخدمات">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">SEO والمحتوى</div>
+                    <div class="blog-category nav-en" style="display: none;">SEO & Content</div>
+                    <h3 class="nav-ar">أسعار خدمات التسويق الإلكتروني الشاملة</h3>
+                    <h3 class="nav-en" style="display: none;">Comprehensive Digital Marketing Services Pricing</h3>
+                    <p class="nav-ar">تعرف على جميع خدماتنا وأسعارها من التصميم والتصوير إلى الإعلانات الممولة.</p>
+                    <p class="nav-en" style="display: none;">Learn about all our services and prices from design and photography to paid advertising.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 6 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/490924951_122122883084750154_5272560354134415588_n.jpg" alt="تصميم لوجو">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">التصميم والهوية</div>
+                    <div class="blog-category nav-en" style="display: none;">Design & Branding</div>
+                    <h3 class="nav-ar">تصميم لوجو واحترافي والهوية البصرية الكاملة</h3>
+                    <h3 class="nav-en" style="display: none;">Professional Logo & Complete Brand Identity Design</h3>
+                    <p class="nav-ar">اكتشف كيفية بناء هوية بصرية قوية لعلامتك التجارية تترك انطباعاً قوياً.</p>
+                    <p class="nav-en" style="display: none;">Discover how to build a strong visual identity for your brand that leaves a lasting impression.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 7 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/513827884_122137284824750154_8837793810546899715_n.jpg" alt="استراتيجيات موسمية">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">تطوير الأعمال</div>
+                    <div class="blog-category nav-en" style="display: none;">Business Development</div>
+                    <h3 class="nav-ar">استراتيجيات لاستغلال الفترات الموسمية في التسويق</h3>
+                    <h3 class="nav-en" style="display: none;">Seasonal Marketing Strategies to Attract Customers</h3>
+                    <p class="nav-ar">تعلم كيفية الاستفادة من المواسم المختلفة لجذب عملاء جدد وزيادة المبيعات.</p>
+                    <p class="nav-en" style="display: none;">Learn how to leverage different seasons to attract new customers and boost sales.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Post 8 -->
+            <a href="index.html#services" class="blog-card" style="text-decoration: none; color: inherit;">
+                <div class="blog-image">
+                    <img src="Psotes/540678820_122146520612750154_1750755565500852992_n.jpg" alt="أسماء شركات">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-category nav-ar">الأفكار الإبداعية</div>
+                    <div class="blog-category nav-en" style="display: none;">Creative Ideas</div>
+                    <h3 class="nav-ar">أسماء جديدة واحترافية للشركات والعلامات التجارية</h3>
+                    <h3 class="nav-en" style="display: none;">New & Professional Company Names & Branding</h3>
+                    <p class="nav-ar">احصل على أفكار جديدة وفريدة لتسمية شركتك بطريقة تجعلها تبرز في السوق.</p>
+                    <p class="nav-en" style="display: none;">Get new and unique ideas for naming your company in a way that makes it stand out in the market.</p>
+                    <div class="blog-meta">
+                        <span class="nav-ar">ديسمبر 2025</span>
+                        <span class="nav-en" style="display: none;">December 2025</span>
+                        <span class="read-more nav-ar">اقرأ المزيد ←</span>
+                        <span class="read-more nav-en" style="display: none;">Read More ←</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Contact Box -->
+        <div class="contact-box">
+            <h3>
+                <span class="nav-ar">هل تريد معرفة المزيد عن خدماتنا؟</span>
+                <span class="nav-en" style="display: none;">Want to Learn More About Our Services?</span>
+            </h3>
+            <p class="nav-ar">تابع مدونتنا للحصول على نصائح جديدة وحصرية في مجال التسويق الرقمي</p>
+            <p class="nav-en" style="display: none;">Follow our blog for new and exclusive tips in digital marketing</p>
+            <div class="contact-links">
+                <a href="index.html#services" class="nav-ar">استكشف الخدمات</a>
+                <a href="index.html#services" class="nav-en" style="display: none;">Explore Services</a>
+                <a href="tel:+201016022870" class="nav-ar">اتصل بنا</a>
+                <a href="tel:+201016022870" class="nav-en" style="display: none;">Call Us</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Column 1 -->
+            <div class="footer-column">
+                <a href="index.html" class="footer-logo" title="Passionis">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff751f, #ff9248); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 2rem;">P</div>
+                </a>
+                <p class="nav-ar"><strong>Passionis</strong></p>
+                <p class="nav-ar" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <i class="fas fa-quote-left"></i> Our Passion is Your Success ✨
+                </p>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">الخدمات</h3>
+                <h3 class="nav-en" style="display: none;">Services</h3>
+                <ul>
+                    <li><a href="index.html#services" class="nav-ar">إدارة وسائل التواصل</a><a href="index.html#services" class="nav-en" style="display: none;">Social Media Management</a></li>
+                    <li><a href="index.html#services" class="nav-ar">تصميم المواقع</a><a href="index.html#services" class="nav-en" style="display: none;">Website Design</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إعلانات جوجل</a><a href="index.html#services" class="nav-en" style="display: none;">Google Ads</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إنتاج الفيديوهات</a><a href="index.html#services" class="nav-en" style="display: none;">Video Production</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الرسوم المتحركة</a><a href="index.html#services" class="nav-en" style="display: none;">Animated Graphics</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">روابط هامة</h3>
+                <h3 class="nav-en" style="display: none;">Important Links</h3>
+                <ul>
+                    <li><a href="index.html" class="nav-ar">عن الشركة</a><a href="index.html" class="nav-en" style="display: none;">About Us</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الخدمات</a><a href="index.html#services" class="nav-en" style="display: none;">Services</a></li>
+                    <li><a href="jobs.html" class="nav-ar">الوظائف</a><a href="jobs.html" class="nav-en" style="display: none;">Careers</a></li>
+                    <li><a href="careers.html" class="nav-ar">التقديم للوظيفة</a><a href="careers.html" class="nav-en" style="display: none;">Apply Job</a></li>
+                    <li><a href="blog.html" class="nav-ar">المدونة</a><a href="blog.html" class="nav-en" style="display: none;">Blog</a></li>
+                    <li><a href="privacy-policy.html" class="nav-ar">الخصوصية والسياسة</a><a href="privacy-policy.html" class="nav-en" style="display: none;">Privacy Policy</a></li>
+                    <li><a href="#" class="nav-ar">تواصل معنا</a><a href="#" class="nav-en" style="display: none;">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">تواصل معنا</h3>
+                <h3 class="nav-en" style="display: none;">Contact Us</h3>
+                <p>
+                    <strong class="nav-ar">البريد الإلكتروني:</strong>
+                    <strong class="nav-en" style="display: none;">Email:</strong>
+                </p>
+                <p><a href="mailto:1passionis.1@gmail.com">1passionis.1@gmail.com</a></p>
+                <p style="margin-top: 1rem;">
+                    <strong class="nav-ar">الهاتف:</strong>
+                    <strong class="nav-en" style="display: none;">Phone:</strong>
+                </p>
+                <p><a href="tel:+201016022870">+201016022870</a></p>
+                <div class="social-icons" style="margin-top: 1.5rem;">
+                    <a href="https://www.tiktok.com/@passionis" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/passionis/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/passionis/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="nav-ar">جميع الحقوق محفوظة © Passionis 2024</p>
+            <p class="nav-en" style="display: none;">All Rights Reserved © Passionis 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "passionis-marketing",
+  "version": "1.0.0",
+  "description": "Passionis Marketing - Professional Digital Marketing Website with Forms & Email System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "marketing",
+    "digital",
+    "passionis",
+    "website",
+    "forms",
+    "email"
+  ],
+  "author": "Passionis Marketing",
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

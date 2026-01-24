@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Form</title>
+</head>
+<body>
+    <h1>Test Form Submission</h1>
+    <form method="POST" action="/api/submit-form">
+        <input type="hidden" name="form_type" value="job_application">
+        <input type="text" name="name" value="Test User" placeholder="Name">
+        <input type="email" name="email" value="test@example.com" placeholder="Email">
+        <input type="tel" name="phone" value="201016022870" placeholder="Phone">
+        <input type="text" name="position" value="Test Position" placeholder="Position">
+        <textarea name="message" placeholder="Message">Test message from form</textarea>
+        <button type="submit">Send Form</button>
+    </form>
+    
+    <hr>
+    
+    <h2>Status:</h2>
+    <p id="status">Ready to send</p>
+    
+    <script>
+        document.querySelector('form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const body = new URLSearchParams(formData);
+            
+            try {
+                const response = await fetch('/api/submit-form', {
+                    method: 'POST',
+                    body: body
+                });
+                
+                const data = await response.json();
+                document.getElementById('status').innerHTML = `Status: ${data.success ? '✓ Success' : '✗ Failed'} - ${data.message}`;
+                alert(data.message);
+            } catch (error) {
+                document.getElementById('status').innerHTML = `Error: ${error.message}`;
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

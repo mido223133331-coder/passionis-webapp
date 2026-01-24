@@ -1,0 +1,45 @@
+{
+  "name": "Passionis Marketing",
+  "short_name": "Passionis",
+  "description": "حلول تسويقية متكاملة - Integrated Marketing Solutions",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ff751f",
+  "icons": [
+    {
+      "src": "index/images/Copy_of_Logo-removebg-preview.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "index/images/Copy_of_Logo-removebg-preview.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "index/images/Copy_of_Logo-removebg-preview.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["business"],
+  "screenshots": [
+    {
+      "src": "index/images/Copy_of_Logo-removebg-preview.png",
+      "sizes": "540x720",
+      "type": "image/png"
+    },
+    {
+      "src": "index/images/Copy_of_Logo-removebg-preview.png",
+      "sizes": "540x720",
+      "type": "image/png"
+    }
+  ],
+  "prefer_related_applications": false
+}

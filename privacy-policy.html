@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخصوصية والسياسة - Passionis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --brand: #ff751f;
+            --dark-bg: #0a0e13;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e13;
+            --text: #ffffff;
+            --muted: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px var(--shadow);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-direction: row;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+            font-weight: 500;
+        }
+
+        .back-button:hover {
+            background-color: #ff6100;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .privacy-section {
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background-color: var(--bg);
+            border-right: 4px solid var(--brand);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px var(--shadow);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .privacy-section:hover {
+            box-shadow: 0 4px 10px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .privacy-section h2 {
+            font-size: 1.8rem;
+            color: var(--brand);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .privacy-section h3 {
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .privacy-section p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .privacy-section ul {
+            list-style: none;
+            margin: 1rem 0;
+            padding-right: 1rem;
+        }
+
+        .privacy-section li {
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+            padding-right: 1rem;
+            position: relative;
+        }
+
+        .privacy-section li:before {
+            content: "✓";
+            color: var(--brand);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background-color: rgba(255, 117, 31, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            color: var(--brand);
+            font-weight: 500;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-box p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            background-color: white;
+            color: var(--brand);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-bg), #050709);
+            color: white;
+            padding: 3rem 1rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--brand);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--brand);
+            transform: translateX(-5px);
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--brand), #ff9248);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-logo img {
+            width: 60%;
+            height: 60%;
+            filter: brightness(0) invert(1);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 117, 31, 0.2);
+            color: var(--brand);
+            border-radius: 50%;
+            transition: all 0.3s ease-in-out;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--brand);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column-reverse;
+                gap: 1rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .privacy-section {
+                padding: 1.5rem;
+                border-right-width: 3px;
+            }
+
+            .contact-box {
+                padding: 1.5rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 2rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .privacy-section {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .privacy-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-links a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">P</div>
+                <span class="logo-text">Passionis</span>
+            </a>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    <span class="nav-en" style="display: none;">Back</span>
+                    <span class="nav-ar">العودة</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">
+            <span class="nav-ar">الخصوصية والسياسة</span>
+            <span class="nav-en" style="display: none;">Privacy Policy</span>
+        </h1>
+        <p class="page-subtitle nav-ar">نحن نلتزم بحماية خصوصيتك وبيانات الشركة</p>
+        <p class="page-subtitle nav-en" style="display: none;">We are committed to protecting your privacy</p>
+
+        <!-- Section 1 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-user-shield"></i>
+                <span class="nav-ar">1. البيانات الشخصية التي نجمعها</span>
+                <span class="nav-en" style="display: none;">1. Personal Data We Collect</span>
+            </h2>
+            <p class="nav-ar">
+                نقوم بجمع البيانات الشخصية التي تتم مشاركتها معنا بطوعك عند:
+            </p>
+            <p class="nav-en" style="display: none;">
+                We collect personal data that you voluntarily share with us when:
+            </p>
+            <ul>
+                <li class="nav-ar">ملء نماذج الاتصال على موقعنا</li>
+                <li class="nav-en" style="display: none;">Filling out contact forms on our website</li>
+                <li class="nav-ar">الاشتراك في خدماتنا</li>
+                <li class="nav-en" style="display: none;">Subscribing to our services</li>
+                <li class="nav-ar">تطبيق وظيفة معنا</li>
+                <li class="nav-en" style="display: none;">Applying for a job with us</li>
+                <li class="nav-ar">التواصل معنا عبر البريد الإلكتروني أو الهاتف</li>
+                <li class="nav-en" style="display: none;">Contacting us via email or phone</li>
+            </ul>
+            <h3 class="nav-ar">تشمل البيانات الشخصية:</h3>
+            <h3 class="nav-en" style="display: none;">Personal data includes:</h3>
+            <ul>
+                <li class="nav-ar">الاسم الكامل والبريد الإلكتروني</li>
+                <li class="nav-en" style="display: none;">Full name and email address</li>
+                <li class="nav-ar">رقم الهاتف والموقع الجغرافي</li>
+                <li class="nav-en" style="display: none;">Phone number and geographical location</li>
+                <li class="nav-ar">معلومات حسابك وتفضيلاتك</li>
+                <li class="nav-en" style="display: none;">Account information and preferences</li>
+                <li class="nav-ar">سجل التفاعلات والمحادثات</li>
+                <li class="nav-en" style="display: none;">Communication history and interactions</li>
+            </ul>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-lock"></i>
+                <span class="nav-ar">2. كيفية استخدام بيانات العملاء</span>
+                <span class="nav-en" style="display: none;">2. How We Use Customer Data</span>
+            </h2>
+            <p class="nav-ar">
+                نستخدم البيانات الشخصية التي نجمعها فقط للأغراض التالية:
+            </p>
+            <p class="nav-en" style="display: none;">
+                We use personal data collected only for the following purposes:
+            </p>
+            <ul>
+                <li class="nav-ar">تقديم الخدمات المطلوبة</li>
+                <li class="nav-en" style="display: none;">Providing the requested services</li>
+                <li class="nav-ar">التواصل معك بشأن الطلبات والاستفسارات</li>
+                <li class="nav-en" style="display: none;">Communicating about requests and inquiries</li>
+                <li class="nav-ar">تحسين تجربة المستخدم على الموقع</li>
+                <li class="nav-en" style="display: none;">Improving user experience on our website</li>
+                <li class="nav-ar">إرسال التحديثات والعروض الترويجية (مع موافقتك)</li>
+                <li class="nav-en" style="display: none;">Sending updates and promotional offers (with your consent)</li>
+                <li class="nav-ar">الامتثال للمتطلبات القانونية</li>
+                <li class="nav-en" style="display: none;">Compliance with legal requirements</li>
+            </ul>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-share-alt"></i>
+                <span class="nav-ar">3. حماية البيانات والأمان</span>
+                <span class="nav-en" style="display: none;">3. Data Protection & Security</span>
+            </h2>
+            <p class="nav-ar">
+                نحن نتخذ إجراءات أمنية صارمة لحماية بيانات العملاء:
+            </p>
+            <p class="nav-en" style="display: none;">
+                We take strict security measures to protect customer data:
+            </p>
+            <ul>
+                <li class="nav-ar">تشفير البيانات الحساسة باستخدام بروتوكول SSL</li>
+                <li class="nav-en" style="display: none;">Encrypting sensitive data using SSL protocol</li>
+                <li class="nav-ar">تخزين آمن على خوادم موثوقة</li>
+                <li class="nav-en" style="display: none;">Secure storage on reliable servers</li>
+                <li class="nav-ar">وصول محدود للموظفين المصرح لهم فقط</li>
+                <li class="nav-en" style="display: none;">Limited access to authorized employees only</li>
+                <li class="nav-ar">فحوصات أمنية منتظمة</li>
+                <li class="nav-en" style="display: none;">Regular security checks</li>
+            </ul>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-cookie"></i>
+                <span class="nav-ar">4. ملفات تعريف الارتباط (Cookies)</span>
+                <span class="nav-en" style="display: none;">4. Cookies</span>
+            </h2>
+            <p class="nav-ar">
+                يستخدم موقعنا ملفات تعريف الارتباط لتحسين تجربتك. تُستخدم لـ:
+            </p>
+            <p class="nav-en" style="display: none;">
+                Our website uses cookies to improve your experience. They are used for:
+            </p>
+            <ul>
+                <li class="nav-ar">تذكر تفضيلاتك وإعدادات الموضوع</li>
+                <li class="nav-en" style="display: none;">Remembering your preferences and theme settings</li>
+                <li class="nav-ar">تحليل سلوك الزوار</li>
+                <li class="nav-en" style="display: none;">Analyzing visitor behavior</li>
+                <li class="nav-ar">توفير تجربة تصفح أفضل</li>
+                <li class="nav-en" style="display: none;">Providing better browsing experience</li>
+                <li class="nav-ar">قياس فعالية الحملات الإعلانية</li>
+                <li class="nav-en" style="display: none;">Measuring advertising campaign effectiveness</li>
+            </ul>
+            <p class="nav-ar">
+                يمكنك حذف ملفات تعريف الارتباط من إعدادات متصفحك في أي وقت.
+            </p>
+            <p class="nav-en" style="display: none;">
+                You can delete cookies from your browser settings at any time.
+            </p>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-link"></i>
+                <span class="nav-ar">5. روابط خارجية وأطراف ثالثة</span>
+                <span class="nav-en" style="display: none;">5. External Links & Third Parties</span>
+            </h2>
+            <p class="nav-ar">
+                قد يحتوي موقعنا على روابط لمواقع خارجية. نحن لا نتحمل مسؤولية سياسات الخصوصية لهذه المواقع. ننصحك بقراءة سياسات الخصوصية الخاصة بها.
+            </p>
+            <p class="nav-en" style="display: none;">
+                Our website may contain links to external sites. We are not responsible for their privacy policies. We recommend reading their privacy policies.
+            </p>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-user"></i>
+                <span class="nav-ar">6. حقوق العملاء</span>
+                <span class="nav-en" style="display: none;">6. Customer Rights</span>
+            </h2>
+            <p class="nav-ar">
+                لديك الحق في:
+            </p>
+            <p class="nav-en" style="display: none;">
+                You have the right to:
+            </p>
+            <ul>
+                <li class="nav-ar">الوصول إلى البيانات الشخصية المخزنة عنك</li>
+                <li class="nav-en" style="display: none;">Access your stored personal data</li>
+                <li class="nav-ar">طلب تصحيح البيانات غير الصحيحة</li>
+                <li class="nav-en" style="display: none;">Request correction of inaccurate data</li>
+                <li class="nav-ar">طلب حذف بيانات معينة (حق النسيان)</li>
+                <li class="nav-en" style="display: none;">Request deletion of certain data (right to be forgotten)</li>
+                <li class="nav-ar">الاعتراض على معالجة بيانات معينة</li>
+                <li class="nav-en" style="display: none;">Object to processing of certain data</li>
+                <li class="nav-ar">سحب الموافقة في أي وقت</li>
+                <li class="nav-en" style="display: none;">Withdraw consent at any time</li>
+            </ul>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-envelope"></i>
+                <span class="nav-ar">7. الرسائل الإخبارية والتسويق</span>
+                <span class="nav-en" style="display: none;">7. Newsletters & Marketing</span>
+            </h2>
+            <p class="nav-ar">
+                قد نرسل لك رسائل بريد إلكترونية دورية تتعلق بخدماتنا والعروض الخاصة. يمكنك إلغاء الاشتراك في أي وقت من خلال:
+            </p>
+            <p class="nav-en" style="display: none;">
+                We may send you periodic emails about our services and special offers. You can unsubscribe at any time by:
+            </p>
+            <ul>
+                <li class="nav-ar">النقر على رابط "إلغاء الاشتراك" في نهاية البريد الإلكتروني</li>
+                <li class="nav-en" style="display: none;">Clicking the "Unsubscribe" link at the end of the email</li>
+                <li class="nav-ar">التواصل معنا مباشرة على 1passionis.1@gmail.com</li>
+                <li class="nav-en" style="display: none;">Contacting us directly at 1passionis.1@gmail.com</li>
+            </ul>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="privacy-section">
+            <h2>
+                <i class="fas fa-refresh"></i>
+                <span class="nav-ar">8. تحديثات سياسة الخصوصية</span>
+                <span class="nav-en" style="display: none;">8. Updates to Privacy Policy</span>
+            </h2>
+            <p class="nav-ar">
+                قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سيتم إخطارك بأي تغييرات جوهرية عبر البريد الإلكتروني أو إشعار على الموقع.
+            </p>
+            <p class="nav-en" style="display: none;">
+                We may update this privacy policy from time to time. You will be notified of any significant changes via email or a notice on the website.
+            </p>
+        </div>
+
+        <!-- Contact Box -->
+        <div class="contact-box">
+            <h3>
+                <span class="nav-ar">هل لديك أي أسئلة؟</span>
+                <span class="nav-en" style="display: none;">Have any questions?</span>
+            </h3>
+            <p class="nav-ar">نحن هنا لمساعدتك والإجابة على استفسارات الخصوصية</p>
+            <p class="nav-en" style="display: none;">We're here to help and answer privacy inquiries</p>
+            <div class="contact-links">
+                <a href="mailto:1passionis.1@gmail.com" class="nav-ar">
+                    البريد الإلكتروني
+                </a>
+                <a href="mailto:1passionis.1@gmail.com" class="nav-en" style="display: none;">
+                    Email
+                </a>
+                <a href="tel:+201016022870" class="nav-ar">
+                    اتصل بنا
+                </a>
+                <a href="tel:+201016022870" class="nav-en" style="display: none;">
+                    Call Us
+                </a>
+                <a href="https://wa.me/201016022870" target="_blank" class="nav-ar">
+                    WhatsApp
+                </a>
+                <a href="https://wa.me/201016022870" target="_blank" class="nav-en" style="display: none;">
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Column 1 -->
+            <div class="footer-column">
+                <a href="index.html" class="footer-logo" title="Passionis">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff751f, #ff9248); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 2rem;">P</div>
+                </a>
+                <p class="nav-ar"><strong>Passionis</strong></p>
+                <p class="nav-ar" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <i class="fas fa-quote-left"></i> Our Passion is Your Success ✨
+                </p>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">الخدمات</h3>
+                <h3 class="nav-en" style="display: none;">Services</h3>
+                <ul>
+                    <li><a href="index.html#services" class="nav-ar">إدارة وسائل التواصل</a><a href="index.html#services" class="nav-en" style="display: none;">Social Media Management</a></li>
+                    <li><a href="index.html#services" class="nav-ar">تصميم المواقع</a><a href="index.html#services" class="nav-en" style="display: none;">Website Design</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إعلانات جوجل</a><a href="index.html#services" class="nav-en" style="display: none;">Google Ads</a></li>
+                    <li><a href="index.html#services" class="nav-ar">إنتاج الفيديوهات</a><a href="index.html#services" class="nav-en" style="display: none;">Video Production</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الرسوم المتحركة</a><a href="index.html#services" class="nav-en" style="display: none;">Animated Graphics</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">روابط هامة</h3>
+                <h3 class="nav-en" style="display: none;">Important Links</h3>
+                <ul>
+                    <li><a href="index.html" class="nav-ar">عن الشركة</a><a href="index.html" class="nav-en" style="display: none;">About Us</a></li>
+                    <li><a href="index.html#services" class="nav-ar">الخدمات</a><a href="index.html#services" class="nav-en" style="display: none;">Services</a></li>
+                    <li><a href="jobs.html" class="nav-ar">الوظائف</a><a href="jobs.html" class="nav-en" style="display: none;">Careers</a></li>
+                    <li><a href="careers.html" class="nav-ar">تقدم للوظيفة</a><a href="careers.html" class="nav-en" style="display: none;">Apply Job</a></li>
+                    <li><a href="blog.html" class="nav-ar">المدونة</a><a href="blog.html" class="nav-en" style="display: none;">Blog</a></li>
+                    <li><a href="privacy-policy.html" class="nav-ar">الخصوصية والسياسة</a><a href="privacy-policy.html" class="nav-en" style="display: none;">Privacy Policy</a></li>
+                    <li><a href="#" class="nav-ar">تواصل معنا</a><a href="#" class="nav-en" style="display: none;">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-column">
+                <h3 class="nav-ar">تواصل معنا</h3>
+                <h3 class="nav-en" style="display: none;">Contact Us</h3>
+                <p>
+                    <strong class="nav-ar">البريد الإلكتروني:</strong>
+                    <strong class="nav-en" style="display: none;">Email:</strong>
+                </p>
+                <p><a href="mailto:1passionis.1@gmail.com">1passionis.1@gmail.com</a></p>
+                <p style="margin-top: 1rem;">
+                    <strong class="nav-ar">الهاتف:</strong>
+                    <strong class="nav-en" style="display: none;">Phone:</strong>
+                </p>
+                <p><a href="tel:+201016022870">+201016022870</a></p>
+                <div class="social-icons" style="margin-top: 1.5rem;">
+                    <a href="https://www.tiktok.com/@passionis" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/passionis/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/passionis/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="nav-ar">جميع الحقوق محفوظة © Passionis 2024</p>
+            <p class="nav-en" style="display: none;">All Rights Reserved © Passionis 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
