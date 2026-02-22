@@ -8,10 +8,9 @@
     <title>Passionis Marketing</title>
     <link rel="icon" href="index/images/Copy_of_Logo-removebg-preview.png" type="image/png">
     <link rel="apple-touch-icon" href="index/images/Copy_of_Logo-removebg-preview.png">
-    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ff751f">
-    <meta name="mobile-web-app-capable" content="yes">
         <meta name="description" content="Passionis Marketing — حلول تسويقية متكاملة: إدارة وسائل التواصل، إنتاج فيديو، تصميم، إعلانات مدفوعة، وإنشاء مواقع. نتبنى استراتيجيات مدعومة بالبيانات لتحقيق نمو علامتك التجارية.">
+    <!-- manifest link removed per request to eliminate app behavior -->
         <meta name="keywords" content="تسويق رقمي, إنتاج فيديو, تصميم, محتوى, إعلانات مدفوعة, SEO, Passionis">
         <meta name="robots" content="index, follow">
         <link rel="canonical" href="https://Passionismarketing.com/">
@@ -60,6 +59,39 @@
             --shadow: rgba(0,0,0,0.1);
             --brand: #ff751f;
         }
+        /* Ramadan banner styling */
+        .ramadan-banner {
+            background: #2e7d32;
+            color: #fff;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+        }
+        /* push header down when banner present and add spacing for content */
+        .ramadan-banner + header { top: 40px; }
+        .ramadan-banner + header + main { margin-top: 160px; }
+        /* lantern decorative element */
+        #ramadanLantern {
+            position: fixed;
+            right: 20px;
+            top: 120px;
+            font-size: 2.5rem;
+            z-index: 100;
+            pointer-events: none;
+            transition: transform 0.1s linear;
+        }
+        /* responsive typography to avoid extreme sizes on phones */
+        html { font-size: 100%; }
+        body { font-size: clamp(14px, 1.2vw, 18px); }
+        h1 { font-size: clamp(1.5rem, 4vw, 3rem); }
+        h2 { font-size: clamp(1.25rem, 3vw, 2rem); }
+        p, li, a, .nav-en, .nav-ar { font-size: clamp(0.875rem, 1.2vw, 1.125rem); }
         [data-theme="dark"] {
             --bg: #0f0f0f;
             --text: #ffffff;
@@ -761,53 +793,6 @@
             }
         }
 
-        /* PWA Install Banner */
-        #pwaModal {
-            display: none;
-            position: fixed;
-            top: 42px;
-            left: 0;
-            right: 0;
-            background: linear-gradient(135deg, #ff751f, #ff9a4d);
-            z-index: 1000;
-            padding: 16px 20px;
-            box-shadow: 0 4px 12px rgba(255, 117, 31, 0.2);
-            animation: slideDown 0.4s ease;
-        }
-        #pwaModal.show {
-            display: flex;
-        }
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .pwa-modal-content {
-            background: transparent;
-            padding: 0;
-            border-radius: 0;
-            max-width: 100%;
-            text-align: right;
-            box-shadow: none;
-            animation: none;
-            position: relative;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            margin: 0 auto;
-        }
-        @keyframes slideUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .pwa-close-btn {
-            position: relative;
-            top: auto;
-            left: auto;
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            font-size: 24px;
             cursor: pointer;
             color: #fff;
             transition: all 0.3s ease;
@@ -849,54 +834,10 @@
             flex: 1;
             text-align: right;
         }
-        .pwa-modal-content p {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 13px;
-            margin: 0;
-            line-height: 1.4;
-            display: none;
-        }
-        .pwa-buttons {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            flex-wrap: nowrap;
-            order: 2;
-        }
-        .pwa-btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 13px;
-            flex: 0 0 auto;
-            min-width: auto;
-        }
-        .pwa-btn-install {
-            background: #fff;
-            color: #ff751f;
-        }
-        .pwa-btn-install:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
-        }
-        .pwa-btn-later {
-            background: rgba(255, 255, 255, 0.2);
-            color: var(--brand);
-            border: 1px solid var(--brand);
-        }
-        .pwa-btn-later:hover {
-            background: rgba(255, 117, 31, 0.2);
-        }
-        @media (max-width: 480px) {
-            .pwa-modal-content {
-                margin: 20px;
-                max-width: 100%;
-            }
-            .pwa-btn {
-                width: 100%;
+        /* mobile-specific font-size override to stabilize text scaling */
+        @media (max-width: 768px) {
+            body, h1, h2, p, li, a {
+                font-size: clamp(14px, 1.2vw, 18px) !important;
             }
         }
     </style>
@@ -916,9 +857,8 @@
                 <ul>
                     <li><a href="#home" class="nav-en">Home</a><a href="#home" class="nav-ar">الرئيسية</a></li>
                     <li><a href="#about" class="nav-en">About</a><a href="#about" class="nav-ar">نبذة</a></li>
-                    <li><a href="#services" class="nav-en">Services</a><a href="#services" class="nav-ar">خدماتنا</a></li>
-                    <li><a href="#why-us" class="nav-en">Who is Passionis</a><a href="#why-us" class="nav-ar">من هي Passionis</a></li>
-                    <li><a href="#portfolio" class="nav-en">Portfolio</a><a href="#portfolio" class="nav-ar">أعمالنا</a></li>
+                    <li><a href="#portfolio" class="nav-en">Services</a><a href="#portfolio" class="nav-ar">خدماتنا</a></li>
+                    <li><a href="#blog" class="nav-en">Blog</a><a href="#blog" class="nav-ar">المدونة</a></li>
                     <li><a class='nav-en' href='/contact'>Contact</a><a class='nav-ar' href='/contact'>تواصل</a></li>
                 </ul>
             </nav>
@@ -936,28 +876,6 @@
         </div>
     </header>
 
-    <!-- PWA Install Banner -->
-    <div id="pwaModal">
-        <div class="pwa-modal-content">
-            <div class="pwa-icon">
-                <i class="fas fa-mobile-alt"></i>
-            </div>
-            <h3 class="nav-en">Install App</h3>
-            <h3 class="nav-ar" style="display: none">تثبيت التطبيق</h3>
-            <div class="pwa-buttons">
-                <button class="pwa-btn pwa-btn-install" onclick="installPwa()">
-                    <i class="fas fa-download"></i>
-                    <span class="nav-en">Install</span>
-                    <span class="nav-ar" style="display: none">تثبيت</span>
-                </button>
-                <button class="pwa-btn pwa-btn-later" onclick="closePwaModal()">
-                    <span class="nav-en">Later</span>
-                    <span class="nav-ar" style="display: none">لاحقاً</span>
-                </button>
-            </div>
-            <button class="pwa-close-btn" onclick="closePwaModal()">×</button>
-        </div>
-    </div>
 
     <main>
         <!-- Hero -->
@@ -969,6 +887,9 @@
                 <p class="hero-description nav-ar">استراتيجيات تسويقية متكاملة ومخصصة لكل عميل. نسعى لفهم أهدافك أولاً، ثم نتخذ قراراتنا بناءً على أهدافك. شغفنا تحقيق نجاحك! 🤩</p>
                 <a href="#contact" class="cta-button nav-en">Contact Us Now</a>
                 <a href="#contact" class="cta-button nav-ar">تواصل معنا الآن</a>
+                <!-- profile download buttons language specific -->
+                <a href="https://drive.google.com/file/d/1PZUnGplLuMmNqlM6tX8uAQquZVfjzKRB/view?usp=sharing" target="_blank" class="cta-button nav-ar">الملف التعريفي</a>
+                <a href="https://drive.google.com/file/d/1PZUnGplLuMmNqlM6tX8uAQquZVfjzKRB/view?usp=sharing" target="_blank" class="cta-button nav-en">Profile</a>
             </div>
             
             <!-- Stats Section in Hero -->
@@ -1205,6 +1126,7 @@
                 </div>
             </div>
         </section>
+
 
         <!-- Portfolio -->
         <section id="portfolio">
@@ -1482,6 +1404,115 @@
                 </form>
             </div>
         </section>
+
+        <!-- Blog Section -->
+        <section id="blog" style="padding: 80px 20px; background: var(--bg); border-top: 1px solid var(--border)">
+            <div class="container">
+                <h2 class="nav-en" style="text-align: center; margin-bottom: 1rem; font-size: 2.5rem; color: var(--text)">Latest from Our Blog</h2>
+                <h2 class="nav-ar" style="text-align: center; margin-bottom: 1rem; font-size: 2.5rem; color: var(--text); display: none">أحدث من مدونتنا</h2>
+                <p class="nav-en" style="text-align: center; color: var(--muted); margin-bottom: 3rem; font-size: 1.1rem">Stay updated with our latest insights, tips, and success stories</p>
+                <p class="nav-ar" style="text-align: center; color: var(--muted); margin-bottom: 3rem; font-size: 1.1rem; display: none">ابق على اطلاع بأحدث رؤانا ونصائحنا وقصص نجاحنا</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem">
+                    <!-- Blog Post 1 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/476275451_122101465754750154_410150196442947551_n.jpg" alt="Blog Post 1" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Social Media Marketing Trends 2026</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">اتجاهات التسويق عبر وسائل التواصل 2026</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Discover the latest trends shaping social media marketing in 2026 and how to leverage them for your business.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">اكتشف أحدث الاتجاهات التي تشكل التسويق عبر وسائل التواصل في 2026 وكيفية الاستفادة منها لعملك.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 2 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/480706112_122111557628750154_5589165145004124304_n.jpg" alt="Blog Post 2" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Video Content Strategy Guide</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">دليل استراتيجية المحتوى المرئي</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Learn how to create compelling video content that drives engagement and converts viewers into customers.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">تعلم كيفية إنشاء محتوى مرئي جذاب يزيد من التفاعل ويحول المشاهدين إلى عملاء.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 3 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/480707596_122108682944750154_8869628548555211834_n.jpg" alt="Blog Post 3" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Brand Identity Design Tips</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">نصائح تصميم الهوية البصرية</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Essential tips for creating a strong brand identity that resonates with your target audience.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">نصائح أساسية لإنشاء هوية بصرية قوية تتجاوب مع جمهورك المستهدف.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 4 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/490023708_122133018680750154_8613855468953544384_n.jpg" alt="Blog Post 4" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Google Ads Optimization</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">تحسين إعلانات جوجل</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Maximize your ROI with advanced Google Ads strategies and optimization techniques.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">عظّم عائد استثمارك مع استراتيجيات إعلانات جوجل المتقدمة وتقنيات التحسين.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 5 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/490924951_122122883084750154_5272560354134415588_n.jpg" alt="Blog Post 5" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">E-commerce Website Best Practices</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">أفضل الممارسات لمواقع التجارة الإلكترونية</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Build high-converting e-commerce websites with these proven best practices and design principles.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">بنِ مواقع تجارة إلكترونية عالية التحويل مع أفضل الممارسات والمبادئ التصميمية المثبتة.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 6 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/513827884_122137284824750154_8837793810546899715_n.jpg" alt="Blog Post 6" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Content Marketing Success Stories</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">قصص نجاح التسويق بالمحتوى</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">Real case studies showing how strategic content marketing transformed businesses and drove growth.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">دراسات حالة حقيقية تظهر كيف حوّل التسويق الاستراتيجي بالمحتوى الأعمال وزاد النمو.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Blog Post 7 -->
+                    <article style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px var(--shadow); transition: all 0.35s ease" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 24px var(--shadow)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px var(--shadow)'">
+                        <img src="Psotes/540678820_122146520612750154_1750755565500852992_n.jpg" alt="Blog Post 7" style="width: 100%; height: 200px; object-fit: cover">
+                        <div style="padding: 1.5rem">
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem" class="nav-en">Digital Marketing Analytics</h3>
+                            <h3 style="color: var(--text); margin-bottom: 0.5rem; font-size: 1.2rem; display: none" class="nav-ar">تحليلات التسويق الرقمي</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5" class="nav-en">How to use data analytics to optimize your digital marketing campaigns for better results.</p>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; display: none" class="nav-ar">كيفية استخدام تحليلات البيانات لتحسين حملات التسويق الرقمي للحصول على نتائج أفضل.</p>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem" class="nav-en">Read More →</a>
+                            <a href="blog.html" style="color: #ff751f; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: none" class="nav-ar">اقرأ المزيد ←</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div style="text-align: center">
+                    <a href="blog.html" class="cta-button nav-en">View All Posts</a>
+                    <a href="blog.html" class="cta-button nav-ar">عرض جميع المنشورات</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer style="background: linear-gradient(to bottom, #0a0e13 0%, #050709 100%); color: #fff; padding: 60px 20px 40px; margin-top: 100px" class="main-footer">
@@ -1517,6 +1548,7 @@
                     <h4 style="color: #ff751f; font-size: 16px; font-weight: 700; margin: 0 0 18px 0; display: none" class="nav-ar">روابط هامة</h4>
                     <ul style="list-style: none; padding: 0; margin: 0">
                         <li style="margin-bottom: 12px"><a href="about.html" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-en">About Us</a><a href="about.html" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px; display: none" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-ar">عملائنا</a></li>
+                        <li style="margin-bottom: 12px"><a href="#work" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-en">Our Work</a><a href="#work" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px; display: none" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-ar">أعمالنا</a></li>
                         <li style="margin-bottom: 12px"><a href="services.html" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-en">Services</a><a href="services.html" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px; display: none" onmouseover="this.style.color='#ff751f'" onmouseout="this.style.color='#aaa'" class="nav-ar">الخدمات</a></li>
                         <li style="margin-bottom: 12px"><a class="nav-en" href="jobs.html" onmouseout="this.style.color='#aaa'" onmouseover="this.style.color='#ff751f'" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px">Careers</a><a class="nav-ar" href="jobs.html" onmouseout="this.style.color='#aaa'" onmouseover="this.style.color='#ff751f'" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px; display: none">الوظائف</a></li>
                         <li style="margin-bottom: 12px"><a class="nav-en" href="careers.html" onmouseout="this.style.color='#aaa'" onmouseover="this.style.color='#ff751f'" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px">Apply Job</a><a class="nav-ar" href="careers.html" onmouseout="this.style.color='#aaa'" onmouseover="this.style.color='#ff751f'" style="color: #aaa; text-decoration: none; transition: color 0.3s; font-size: 14px; display: none">التقديم على الوظائف</a></li>
@@ -1915,91 +1947,4 @@
 
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="a5974637-6068-42e4-819e-1614ef86f004" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiYTU5NzQ2MzctNjA2OC00MmU0LTgxOWUtMTYxNGVmODZmMDA0IiwiYWNjb3VudF9pZCI6IjY5MzFjYjBiMWE0YzU5ZDI2NDhkZTAzYiIsImRlcGxveV9pZCI6IjY5MzZhNjFmMTk4MDg0ZTZiOTlmY2FiMSIsImlzc3VlciI6Im5mc2VydmVyIn0.d0ih-MonnWsB-LeX6LA-EzbrYIMo-Coevm1Qn7INboA"></script>
 
-<!-- PWA Service Worker Registration -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js')
-      .then((registration) => {
-        console.log('✅ Service Worker registered:', registration);
-      })
-      .catch((error) => {
-        console.log('❌ Service Worker registration failed:', error);
-      });
-  });
-}
-
-// Install app banner
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault();
-  deferredPrompt = event;
-  // Show install button here if you add one
-  console.log('📱 PWA install prompt ready');
-});
-
-window.addEventListener('appinstalled', () => {
-  console.log('✅ PWA installed');
-  deferredPrompt = null;
-});
-</script>
-
-
-
-<script>
-let deferredPromptForInstall;
-
-// Show PWA install modal - Show it by default
-function initPwaPrompt() {
-    const modal = document.getElementById('pwaModal');
-    // Show immediately on desktop, or when event fires on mobile
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-        // App already installed
-        modal.style.display = 'none';
-    } else {
-        modal.classList.add('show');
-    }
-}
-
-window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPromptForInstall = event;
-});
-
-function showPwaModal() {
-    const modal = document.getElementById('pwaModal');
-    modal.classList.add('show');
-}
-
-function closePwaModal() {
-    const modal = document.getElementById('pwaModal');
-    modal.classList.remove('show');
-}
-
-async function installPwa() {
-    if (deferredPromptForInstall) {
-        deferredPromptForInstall.prompt();
-        const { outcome } = await deferredPromptForInstall.userChoice;
-        console.log(`User response: ${outcome}`);
-        deferredPromptForInstall = null;
-        closePwaModal();
-    }
-}
-
-// Close modal when clicking outside
-document.getElementById('pwaModal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'pwaModal') {
-        closePwaModal();
-    }
-});
-
-// Initialize PWA prompt when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPwaPrompt);
-} else {
-    initPwaPrompt();
-}
-</script>
-</body>
-</html>
 
